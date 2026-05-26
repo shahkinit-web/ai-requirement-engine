@@ -27,10 +27,12 @@ export const SCREENS = {
 /**
  * API endpoints for backend communication.
  */
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+
 export const API_ENDPOINTS = {
-  BASE_URL: 'http://localhost:5000',
-  CREATE_PROJECT: '/api/projects',
-  GET_PROJECT: '/api/projects/:id',
-  UPDATE_PROJECT: '/api/projects/:id',
-  LIST_PROJECTS: '/api/projects'
+  BASE_URL: API_BASE_URL,
+  CREATE_PROJECT: `${API_BASE_URL}/api/projects`,
+  GET_PROJECT: `${API_BASE_URL}/api/projects/:id`,
+  UPDATE_PROJECT: `${API_BASE_URL}/api/projects/:id`,
+  LIST_PROJECTS: `${API_BASE_URL}/api/projects`
 };

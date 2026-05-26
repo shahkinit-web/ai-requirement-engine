@@ -3,7 +3,7 @@ import formTemplates from './formTemplates';
 import prdTemplates from './prdTemplates';
 import { validateAnswers, getCompleteness, isSectionVisible } from './utils/validation';
 import { generatePRDText, downloadPRD } from './utils/prdGenerator';
-import { APP_TYPES, SCREENS } from './utils/constants';
+import { APP_TYPES, SCREENS, API_ENDPOINTS } from './utils/constants';
 import './App.css';
 
 function App() {
@@ -32,7 +32,7 @@ function App() {
     setLoading(true);
 
     try {
-      const response = await fetch('http://localhost:5000/api/projects', {
+      const response = await fetch(API_ENDPOINTS.CREATE_PROJECT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ idea })
@@ -97,7 +97,8 @@ function App() {
     setLoading(true);
 
     try {
-      const response = await fetch(`http://localhost:5000/api/projects/${projectId}`, {
+      const url = API_ENDPOINTS.UPDATE_PROJECT.replace(':id', projectId);
+      const response = await fetch(url, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ category, answers })
