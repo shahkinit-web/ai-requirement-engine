@@ -1,0 +1,526 @@
+/* RepositoryUploadWidget.css */
+
+.repo-upload-widget {
+  width: 100%;
+  margin: 20px 0;
+}
+
+.repo-upload-container {
+  padding: 20px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background: #fafafa;
+  transition: all 0.3s ease;
+}
+
+.repo-upload-container.loading,
+.repo-upload-container.validating {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  background: #f5f5f5;
+}
+
+.repo-upload-container.error {
+  background: #fff5f5;
+  border-color: #ff6b6b;
+}
+
+.repo-upload-container.success {
+  background: #f0fdf4;
+  border-color: #22c55e;
+}
+
+/* ============================================
+   IDLE STATE - UPLOAD AREA
+   ============================================ */
+
+.repo-upload-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+  color: #1a1a1a;
+}
+
+.repo-upload-desc {
+  font-size: 14px;
+  color: #666;
+  margin: 0 0 16px 0;
+  line-height: 1.5;
+}
+
+.repo-upload-dropzone {
+  border: 2px dashed #ccc;
+  border-radius: 8px;
+  padding: 32px 16px;
+  text-align: center;
+  cursor: pointer;
+  background: white;
+  transition: all 0.2s ease;
+  margin: 16px 0;
+}
+
+.repo-upload-dropzone:hover {
+  border-color: #999;
+  background: #fafafa;
+}
+
+.repo-upload-dropzone.active {
+  border-color: #4a90e2;
+  background: #eff5ff;
+}
+
+.dropzone-icon {
+  width: 48px;
+  height: 48px;
+  color: #999;
+  margin: 0 0 12px 0;
+  opacity: 0.7;
+}
+
+.dropzone-text {
+  font-size: 16px;
+  font-weight: 500;
+  color: #1a1a1a;
+  margin: 0 0 4px 0;
+}
+
+.dropzone-hint {
+  font-size: 13px;
+  color: #999;
+  margin: 0;
+}
+
+.repo-upload-note {
+  font-size: 13px;
+  color: #666;
+  background: #fffacd;
+  padding: 8px 12px;
+  border-radius: 4px;
+  margin: 12px 0 0 0;
+  border-left: 3px solid #ffd700;
+}
+
+/* ============================================
+   LOADING STATE
+   ============================================ */
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #e0e0e0;
+  border-top-color: #4a90e2;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 16px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 14px;
+  color: #666;
+  margin: 0;
+}
+
+/* ============================================
+   ERROR STATE
+   ============================================ */
+
+.error-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.error-icon {
+  width: 32px;
+  height: 32px;
+  color: #ff6b6b;
+  flex-shrink: 0;
+}
+
+.error-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ff6b6b;
+  margin: 0;
+}
+
+.error-message {
+  font-size: 14px;
+  color: #e03131;
+  margin: 12px 0;
+  padding: 8px;
+  background: white;
+  border-radius: 4px;
+  border-left: 3px solid #ff6b6b;
+}
+
+.error-actions {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.error-hint {
+  font-size: 13px;
+  color: #666;
+  margin: 12px 0 0 0;
+}
+
+/* ============================================
+   SUCCESS STATE - RESULTS
+   ============================================ */
+
+.success-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.success-icon {
+  width: 32px;
+  height: 32px;
+  color: #22c55e;
+  flex-shrink: 0;
+}
+
+.success-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #22c55e;
+  margin: 0;
+}
+
+/* Confidence Bar */
+
+.confidence-bar {
+  margin: 16px 0;
+}
+
+.confidence-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 6px;
+}
+
+.confidence-percent {
+  color: #22c55e;
+  font-weight: 600;
+}
+
+.confidence-track {
+  height: 6px;
+  background: #e0e0e0;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.confidence-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4a90e2 0%, #22c55e 100%);
+  transition: width 0.3s ease;
+}
+
+/* Technologies */
+
+.repo-technologies {
+  margin: 16px 0;
+  padding: 12px;
+  background: white;
+  border-radius: 4px;
+}
+
+.tech-category-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #666;
+  text-transform: uppercase;
+  margin: 0 0 12px 0;
+  letter-spacing: 0.5px;
+}
+
+.tech-group {
+  margin-bottom: 12px;
+}
+
+.tech-group:last-child {
+  margin-bottom: 0;
+}
+
+.tech-category {
+  font-size: 12px;
+  font-weight: 500;
+  color: #999;
+  margin: 0 0 6px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.tech-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tech-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.tech-badge.framework {
+  background: #eff5ff;
+  color: #0066cc;
+  border: 1px solid #b3d9ff;
+}
+
+.tech-badge.testing {
+  background: #fff5e6;
+  color: #cc6600;
+  border: 1px solid #ffd9b3;
+}
+
+.tech-badge.structure {
+  background: #f5f5f5;
+  color: #333;
+  border: 1px solid #ddd;
+}
+
+.tech-badge.infra {
+  background: #e6f5ff;
+  color: #006699;
+  border: 1px solid #b3d9ff;
+}
+
+.tech-badge.cicd {
+  background: #f0e6ff;
+  color: #6600cc;
+  border: 1px solid #d9b3ff;
+}
+
+.tech-name {
+  font-weight: 500;
+}
+
+.tech-confidence {
+  font-size: 10px;
+  opacity: 0.8;
+  font-weight: 600;
+}
+
+/* Recommendations */
+
+.repo-recommendations {
+  margin: 16px 0;
+  padding: 12px;
+  background: white;
+  border-radius: 4px;
+}
+
+.recommendations-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #666;
+  text-transform: uppercase;
+  margin: 0 0 8px 0;
+  letter-spacing: 0.5px;
+}
+
+.recommendations-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.recommendation-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px;
+  margin-bottom: 6px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.recommendation-item:last-child {
+  margin-bottom: 0;
+}
+
+.recommendation-item.warning {
+  background: #fffacd;
+  color: #664400;
+  border-left: 3px solid #ffd700;
+}
+
+.recommendation-item.info {
+  background: #e6f2ff;
+  color: #003366;
+  border-left: 3px solid #4a90e2;
+}
+
+.rec-priority {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 2px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  flex-shrink: 0;
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.recommendation-item.warning .rec-priority {
+  background: #ffd700;
+}
+
+.recommendation-item.info .rec-priority {
+  background: #4a90e2;
+  color: white;
+}
+
+.rec-message {
+  flex: 1;
+}
+
+/* Summary Stats */
+
+.repo-summary-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 16px 0;
+  padding: 12px;
+  background: white;
+  border-radius: 4px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px;
+  text-align: center;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: #999;
+  font-weight: 500;
+}
+
+.stat-value {
+  font-size: 18px;
+  font-weight: 600;
+  color: #22c55e;
+}
+
+/* Actions */
+
+.repo-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #e0e0e0;
+}
+
+/* Button Styles */
+
+.btn-primary,
+.btn-secondary,
+.btn-tertiary {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background: #4a90e2;
+  color: white;
+  flex: 1;
+}
+
+.btn-primary:hover {
+  background: #2e5c8a;
+}
+
+.btn-secondary {
+  background: #e0e0e0;
+  color: #1a1a1a;
+  flex: 1;
+}
+
+.btn-secondary:hover {
+  background: #ccc;
+}
+
+.btn-tertiary {
+  background: transparent;
+  color: #4a90e2;
+  border: 1px solid #4a90e2;
+}
+
+.btn-tertiary:hover {
+  background: #f0f0f0;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .repo-upload-container {
+    padding: 16px;
+  }
+
+  .repo-upload-dropzone {
+    padding: 24px 12px;
+  }
+
+  .dropzone-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .repo-summary-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .repo-actions {
+    flex-direction: column;
+  }
+
+  .btn-primary,
+  .btn-secondary,
+  .btn-tertiary {
+    width: 100%;
+  }
+
+  .error-actions {
+    flex-direction: column;
+  }
+
+  .error-actions .btn-secondary,
+  .error-actions .btn-tertiary {
+    width: 100%;
+  }
+}

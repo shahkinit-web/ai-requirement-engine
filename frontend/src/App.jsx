@@ -8,9 +8,12 @@ import { generateQAPlanText, downloadQAPlan } from './utils/qaOutputGenerator';
 import { generateTestCasesText, downloadTestCases } from './utils/testCaseGenerator';
 import { generateArchitectureText, downloadArchitecture } from './utils/automationArchitectureGenerator';
 import { generatePlaywrightProjectText, downloadPlaywrightProject } from './utils/playwrightProjectGenerator';
+import { generatePlaywrightCodeText, downloadPlaywrightCode } from './utils/playwrightCodeGenerator';
 import { detectCategory, getCategoryLabel, getConfidenceBand, getConfidencePercent } from './utils/categoryDetection';
 import { detectWorkflow, getWorkflowLabel, getWorkflowDescription } from './utils/workflowDetection';
 import { APP_TYPES, SCREENS, API_ENDPOINTS } from './utils/constants';
+import { handleError, getErrorMessage, ERROR_TYPES } from './utils/errorHandler';
+import { logger } from './utils/logger';
 import './App.css';
 
 function App() {
@@ -54,6 +57,10 @@ function App() {
     try {
       // Detect workflow from user input
       const workflowDetection = detectWorkflow(idea);
+
+      // Log detection for visibility
+      logger.logWorkflowDetection(idea, workflowDetection);
+
       setDetectedWorkflow(workflowDetection.workflow);
       setWorkflowConfidence(workflowDetection.confidence);
 
@@ -95,7 +102,8 @@ function App() {
         setScreen('workflowConfirmation');
       }
     } catch (err) {
-      setError(err.message);
+      const errorObj = handleError(err, ERROR_TYPES.WORKFLOW, 'handleCreateProject');
+      setError(getErrorMessage(errorObj));
     } finally {
       setLoading(false);
     }
@@ -108,9 +116,18 @@ function App() {
     // Route to workflow-specific form
     if (workflow === 'QAAutomation') {
       setScreen('qaForm');
+      logger.log('INFO', 'WORKFLOW', 'Confirmed QAAutomation workflow');
     } else {
-      // For other workflows, use generic workflow form
-      setScreen('workflowForm');
+      // Defensive error: unknown workflow should not reach here
+      // (only QAAutomation and ApplicationDevelopment are supported)
+      const errorObj = handleError(
+        new Error(`Unsupported workflow: ${workflow}`),
+        ERROR_TYPES.WORKFLOW,
+        'handleConfirmWorkflow'
+      );
+      setError(getErrorMessage(errorObj));
+      // Reset to home
+      setScreen('home');
     }
   };
 
@@ -213,8 +230,20 @@ function App() {
    * Generate QA plan and trigger browser download.
    */
   const handleDownloadQAPlan = () => {
-    const text = getQAPlanText();
-    downloadQAPlan(text);
+    try {
+      setError(null);
+      const text = getQAPlanText();
+      if (!text || text.trim().length === 0) {
+        throw new Error('QA plan generation produced empty output');
+      }
+      logger.logGeneratorExecution('QAPlan', true);
+      downloadQAPlan(text);
+      logger.logDownload('qa-automation-plan.txt', true);
+    } catch (err) {
+      const errorObj = handleError(err, ERROR_TYPES.GENERATION, 'handleDownloadQAPlan');
+      setError(getErrorMessage(errorObj));
+      logger.logDownload('qa-automation-plan.txt', false);
+    }
   };
 
   /**
@@ -239,8 +268,20 @@ function App() {
    * Download test cases and trigger browser download.
    */
   const handleDownloadTestCases = () => {
-    const text = getTestCasesText();
-    downloadTestCases(text);
+    try {
+      setError(null);
+      const text = getTestCasesText();
+      if (!text || text.trim().length === 0) {
+        throw new Error('Test cases generation produced empty output');
+      }
+      logger.logGeneratorExecution('TestCases', true);
+      downloadTestCases(text);
+      logger.logDownload('test-cases.txt', true);
+    } catch (err) {
+      const errorObj = handleError(err, ERROR_TYPES.GENERATION, 'handleDownloadTestCases');
+      setError(getErrorMessage(errorObj));
+      logger.logDownload('test-cases.txt', false);
+    }
   };
 
   /**
@@ -264,8 +305,20 @@ function App() {
    * Download architecture recommendations.
    */
   const handleDownloadArchitecture = () => {
-    const text = getArchitectureText();
-    downloadArchitecture(text);
+    try {
+      setError(null);
+      const text = getArchitectureText();
+      if (!text || text.trim().length === 0) {
+        throw new Error('Architecture generation produced empty output');
+      }
+      logger.logGeneratorExecution('Architecture', true);
+      downloadArchitecture(text);
+      logger.logDownload('architecture-recommendations.txt', true);
+    } catch (err) {
+      const errorObj = handleError(err, ERROR_TYPES.GENERATION, 'handleDownloadArchitecture');
+      setError(getErrorMessage(errorObj));
+      logger.logDownload('architecture-recommendations.txt', false);
+    }
   };
 
   /**
@@ -289,8 +342,20 @@ function App() {
    * Download Playwright project skeleton.
    */
   const handleDownloadPlaywrightProject = () => {
-    const text = getPlaywrightProjectText();
-    downloadPlaywrightProject(text);
+    try {
+      setError(null);
+      const text = getPlaywrightProjectText();
+      if (!text || text.trim().length === 0) {
+        throw new Error('Playwright project generation produced empty output');
+      }
+      logger.logGeneratorExecution('PlaywrightProject', true);
+      downloadPlaywrightProject(text);
+      logger.logDownload('playwright-project-skeleton.txt', true);
+    } catch (err) {
+      const errorObj = handleError(err, ERROR_TYPES.GENERATION, 'handleDownloadPlaywrightProject');
+      setError(getErrorMessage(errorObj));
+      logger.logDownload('playwright-project-skeleton.txt', false);
+    }
   };
 
   /**
@@ -298,6 +363,43 @@ function App() {
    */
   const handleGeneratePlaywrightProject = () => {
     setScreen('playwrightOutput');
+  };
+
+  /**
+   * Generate Playwright starter code from QA answers.
+   * @returns {string} Formatted starter code document
+   */
+  const getPlaywrightCodeText = () => {
+    return generatePlaywrightCodeText(qaAppUrl, answers, workflowContext, (context) => {
+      setWorkflowContext(context);
+    });
+  };
+
+  /**
+   * Download Playwright starter code.
+   */
+  const handleDownloadPlaywrightCode = () => {
+    try {
+      setError(null);
+      const text = getPlaywrightCodeText();
+      if (!text || text.trim().length === 0) {
+        throw new Error('Playwright code generation produced empty output');
+      }
+      logger.logGeneratorExecution('PlaywrightCode', true);
+      downloadPlaywrightCode(text);
+      logger.logDownload('playwright-starter-code.txt', true);
+    } catch (err) {
+      const errorObj = handleError(err, ERROR_TYPES.GENERATION, 'handleDownloadPlaywrightCode');
+      setError(getErrorMessage(errorObj));
+      logger.logDownload('playwright-starter-code.txt', false);
+    }
+  };
+
+  /**
+   * Generate Playwright starter code and transition to output screen.
+   */
+  const handleGeneratePlaywrightCode = () => {
+    setScreen('playwrightCodeOutput');
   };
 
   // ============================================
@@ -678,7 +780,29 @@ function App() {
 
           <div className="prd-actions">
             <button onClick={() => setScreen('architectureOutput')} className="btn-secondary">Back to Architecture</button>
-            <button onClick={handleDownloadPlaywrightProject} className="btn-primary">Download Project Skeleton</button>
+            <button onClick={handleDownloadPlaywrightProject} className="btn-secondary">Download Project Skeleton</button>
+            <button onClick={handleGeneratePlaywrightCode} className="btn-primary">Generate Starter Code</button>
+          </div>
+        </div>
+      )}
+
+      {/* PLAYWRIGHT STARTER CODE OUTPUT */}
+      {screen === 'playwrightCodeOutput' && (
+        <div className="screen">
+          <div className="header">
+            <h1>Playwright Starter Code</h1>
+            <button onClick={() => setScreen('playwrightOutput')} className="btn-back">← Back</button>
+          </div>
+
+          <div className="prd-preview">
+            <pre>{getPlaywrightCodeText()}</pre>
+          </div>
+
+          {error && <div className="error">{error}</div>}
+
+          <div className="prd-actions">
+            <button onClick={() => setScreen('playwrightOutput')} className="btn-secondary">Back to Project</button>
+            <button onClick={handleDownloadPlaywrightCode} className="btn-primary">Download Starter Code</button>
           </div>
         </div>
       )}

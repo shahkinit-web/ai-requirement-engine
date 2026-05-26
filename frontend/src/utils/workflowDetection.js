@@ -9,22 +9,6 @@ const WORKFLOW_KEYWORDS = {
     strongKeywords: ['qa automation', 'test automation', 'automated testing', 'playwright', 'selenium', 'cypress', 'test suite', 'automated tests'],
     weakKeywords: ['testing', 'test', 'qa', 'automate tests', 'end-to-end']
   },
-  OCRWorkflow: {
-    strongKeywords: ['ocr', 'document processing', 'invoice extraction', 'form recognition', 'text extraction'],
-    weakKeywords: ['document', 'scan', 'extract']
-  },
-  TestCaseGeneration: {
-    strongKeywords: ['test cases', 'test scenarios', 'test plan', 'test coverage', 'qa test cases'],
-    weakKeywords: ['testing strategy', 'test matrix']
-  },
-  AutomationScript: {
-    strongKeywords: ['automation script', 'auto script', 'workflow automation', 'task automation'],
-    weakKeywords: ['automate', 'script', 'bot']
-  },
-  PRDGeneration: {
-    strongKeywords: ['prd', 'requirements document', 'requirements spec', 'product requirements', 'specification'],
-    weakKeywords: ['requirements', 'spec', 'specifications']
-  },
   ApplicationDevelopment: {
     strongKeywords: ['build', 'develop', 'create app', 'build app', 'develop software', 'create software'],
     weakKeywords: ['app', 'software', 'platform', 'tool', 'application']
@@ -114,11 +98,7 @@ function matchKeyword(text, keyword) {
 export function getWorkflowLabel(workflow) {
   const labels = {
     'ApplicationDevelopment': 'Application Development',
-    'QAAutomation': 'QA Automation',
-    'OCRWorkflow': 'Document Processing (OCR)',
-    'TestCaseGeneration': 'Test Case Generation',
-    'AutomationScript': 'Automation Script',
-    'PRDGeneration': 'PRD Generation'
+    'QAAutomation': 'QA Automation'
   };
   return labels[workflow] || workflow;
 }
@@ -129,11 +109,7 @@ export function getWorkflowLabel(workflow) {
 export function getWorkflowDescription(workflow) {
   const descriptions = {
     'ApplicationDevelopment': 'Build requirements and PRD for a new application',
-    'QAAutomation': 'Create automated test cases for QA testing',
-    'OCRWorkflow': 'Extract and process data from documents',
-    'TestCaseGeneration': 'Generate test cases and test plans',
-    'AutomationScript': 'Create automation scripts for repetitive tasks',
-    'PRDGeneration': 'Generate product requirements documents'
+    'QAAutomation': 'Create automated test cases for QA testing'
   };
   return descriptions[workflow] || 'Start workflow';
 }

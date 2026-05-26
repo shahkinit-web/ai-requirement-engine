@@ -18,6 +18,7 @@ export function generateQAPlanText(appUrl, answers, onContextBuilt = null) {
   if (onContextBuilt) {
     onContextBuilt(context);
   }
+
   const sections = [];
 
   // Project Overview
@@ -29,22 +30,12 @@ export function generateQAPlanText(appUrl, answers, onContextBuilt = null) {
   sections.push('-'.repeat(20));
   sections.push(`Application: ${appUrl}`);
   sections.push(`Environment: ${answers.environment || 'Not specified'}`);
-  sections.push(`');
   sections.push('');
 
   // Test Scope
   sections.push('TEST SCOPE');
   sections.push('-'.repeat(20));
   sections.push(`Type: ${answers.testType || 'Not specified'}`);
-  sections.push(`Test Coverage: ${answers.testType === 'Smoke' ? 'Quick validation of critical paths' : answers.testType === 'Regression' ? 'Full feature coverage' : 'Comprehensive test suite including all scenarios'}`);
-  if (answers.existingTests) {
-    sections.push(`Existing Tests: ${answers.existingTests}`);
-  }
-  sections.push('');
-
-  // Browser Coverage
-  sections.push('BROWSER COVERAGE');
-  sections.push('-'.repeat(20));
   sections.push(`Browsers: ${answers.browsers || 'Not specified'}`);
   sections.push('');
 
@@ -52,11 +43,13 @@ export function generateQAPlanText(appUrl, answers, onContextBuilt = null) {
   sections.push('ENVIRONMENT STRATEGY');
   sections.push('-'.repeat(20));
   sections.push(`Target Environment: ${answers.environment || 'Not specified'}`);
+
   if (answers.credentials && answers.credentials.toLowerCase() !== 'no') {
     sections.push('Test Credentials: Available');
   } else if (answers.credentials) {
     sections.push(`Test Credentials: ${answers.credentials}`);
   }
+
   sections.push('');
 
   // Automation Framework
@@ -68,6 +61,7 @@ export function generateQAPlanText(appUrl, answers, onContextBuilt = null) {
   // API Testing
   sections.push('API TESTING');
   sections.push('-'.repeat(20));
+
   if (answers.apiTesting && answers.apiTesting.toLowerCase() === 'yes') {
     sections.push('Requirement: YES - Include API automation tests');
   } else if (answers.apiTesting) {
@@ -75,21 +69,25 @@ export function generateQAPlanText(appUrl, answers, onContextBuilt = null) {
   } else {
     sections.push('Requirement: Not specified');
   }
+
   sections.push('');
 
   // Mobile Testing
   sections.push('MOBILE TESTING');
   sections.push('-'.repeat(20));
+
   if (answers.mobileTesting) {
     sections.push(`Requirement: ${answers.mobileTesting}`);
   } else {
     sections.push('Requirement: Not specified');
   }
+
   sections.push('');
 
   // CI/CD Integration
   sections.push('CI/CD INTEGRATION');
   sections.push('-'.repeat(20));
+
   if (answers.cicd && answers.cicd.toLowerCase() === 'yes') {
     sections.push('Requirement: YES - Configure for CI/CD pipeline');
   } else if (answers.cicd) {
@@ -97,11 +95,13 @@ export function generateQAPlanText(appUrl, answers, onContextBuilt = null) {
   } else {
     sections.push('Requirement: Not specified');
   }
+
   sections.push('');
 
   // File Upload Support
   sections.push('FILE HANDLING');
   sections.push('-'.repeat(20));
+
   if (answers.fileUpload && answers.fileUpload.toLowerCase() === 'yes') {
     sections.push('File Upload/Download: YES - Include file handling test cases');
   } else if (answers.fileUpload) {
@@ -109,17 +109,34 @@ export function generateQAPlanText(appUrl, answers, onContextBuilt = null) {
   } else {
     sections.push('File Upload/Download: Not specified');
   }
+
   sections.push('');
 
   // Risks & Missing Information
   sections.push('RISKS & MISSING INFORMATION');
   sections.push('-'.repeat(20));
+
   const missingItems = [];
-  if (!answers.environment) missingItems.push('- Environment confirmation');
-  if (!answers.framework) missingItems.push('- Automation framework selection');
-  if (!answers.browsers) missingItems.push('- Browser coverage details');
-  if (!answers.testType) missingItems.push('- Test type preference');
-  if (!answers.credentials || answers.credentials.toLowerCase() === 'no') missingItems.push('- Test credentials availability');
+
+  if (!answers.environment) {
+    missingItems.push('- Environment confirmation');
+  }
+
+  if (!answers.framework) {
+    missingItems.push('- Automation framework selection');
+  }
+
+  if (!answers.browsers) {
+    missingItems.push('- Browser coverage details');
+  }
+
+  if (!answers.testType) {
+    missingItems.push('- Test type preference');
+  }
+
+  if (!answers.credentials || answers.credentials.toLowerCase() === 'no') {
+    missingItems.push('- Test credentials availability');
+  }
 
   if (missingItems.length > 0) {
     sections.push('Items to clarify:');
@@ -127,32 +144,41 @@ export function generateQAPlanText(appUrl, answers, onContextBuilt = null) {
   } else {
     sections.push('All key information provided.');
   }
+
   sections.push('');
 
   // Suggested Automation Architecture
   sections.push('SUGGESTED AUTOMATION ARCHITECTURE');
   sections.push('-'.repeat(20));
+
   sections.push('1. Test Organization');
   sections.push('   - Create separate test suites for smoke vs regression');
   sections.push('   - Organize by feature modules');
   sections.push('   - Use page object model for UI tests');
   sections.push('');
+
   sections.push('2. Test Data & Setup');
   sections.push('   - Use test credentials for environment setup');
   sections.push('   - Create shared test fixtures');
   sections.push('   - Reset state between test runs');
   sections.push('');
+
   sections.push('3. Integration Points');
+
   if (answers.apiTesting && answers.apiTesting.toLowerCase() === 'yes') {
     sections.push('   - Include API testing alongside UI tests');
   }
+
   if (answers.mobileTesting && answers.mobileTesting.toLowerCase() !== 'no') {
     sections.push('   - Configure mobile test execution');
   }
+
   if (answers.cicd && answers.cicd.toLowerCase() === 'yes') {
     sections.push('   - Integrate with CI/CD pipeline');
   }
+
   sections.push('');
+
   sections.push('4. Reporting & Monitoring');
   sections.push('   - Generate detailed test reports');
   sections.push('   - Track test execution metrics');
@@ -169,8 +195,10 @@ export function generateQAPlanText(appUrl, answers, onContextBuilt = null) {
 export function downloadQAPlan(text) {
   const element = document.createElement('a');
   const file = new Blob([text], { type: 'text/plain' });
+
   element.href = URL.createObjectURL(file);
   element.download = 'qa-automation-plan.txt';
+
   document.body.appendChild(element);
   element.click();
   document.body.removeChild(element);
