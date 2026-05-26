@@ -151,13 +151,13 @@ const formTemplates = {
       },
       {
         id: "budget",
-        question: "What's your budget?",
-        explanation: "How much money can you spend? This includes development time, hosting, tools, and testing. Be realistic.",
-        whyItMatters: "Budget determines what you can build. $5k might get you an MVP (minimum working version). $50k gets more features. $500k gets a polished product.",
-        examples: "$5k: simple MVP you build or have one junior developer build. $50k: solid product with nice features. $500k: professional product with lots of features.",
-        recommendedOptions: "Start lean. Most successful startups spend $5-20k on their first version.",
+        question: "How much development investment can you make?",
+        explanation: "How much money can you spend building this? This includes developer time, servers/hosting, tools, and maintenance. Even free apps need investment. Be realistic about what you can afford.",
+        whyItMatters: "Budget determines scope and quality. $5k: simple MVP built by you or one junior dev. $25k: solid app with essential features. $100k+: polished product with many features. Free or low-budget apps are possible, but require more creativity and sweat equity.",
+        examples: "$5k: you build it yourself or hire a junior dev for basic features. $25k: hire a developer for a few weeks. $100k: hire a small team for months. $500k: professional product with team support. Free: your own time and free services.",
+        recommendedOptions: "Most successful startups spend $5-20k on their first version. If budget is tight, start with core features and launch early rather than building everything.",
         type: "text",
-        placeholder: "$5k, $25k, $100k, $500k, Bootstrapped (minimal budget)",
+        placeholder: "$5k, $25k, $100k, $500k, Bootstrapped/Free (your time only)",
         required: true,
         validationMessage: "Budget is essential for planning scope and timeline."
       }
@@ -228,13 +228,13 @@ const formTemplates = {
       },
       {
         id: "budget",
-        question: "What's your budget?",
-        explanation: "How much money can you spend building this app? Mobile development is typically more expensive than web.",
-        whyItMatters: "Budget determines how many developers, how long it takes, and which features make it into version 1.",
-        examples: "$10k: simple app, might be you coding it. $50k: decent app with nice design and several features. $200k: polished professional app.",
-        recommendedOptions: "Mobile apps are expensive. Budget at least $10-20k for a basic working app.",
+        question: "How much development investment can you make?",
+        explanation: "How much can you spend building and maintaining this mobile app? This includes development time, device testing, app store fees, servers, and ongoing support. Mobile development is typically more expensive than web because you need to build for different platforms and devices.",
+        whyItMatters: "Budget determines scope, quality, and timeline. It affects how many platforms you can target, how polished the app is, and how often you can update it. Even bootstrapped apps need some investment.",
+        examples: "$10k: simple single-platform app, possibly built by you. $50k: solid app with good design and core features on one platform. $200k: polished app on both iOS and Android with multiple features. Free/Bootstrapped: build yourself or find a co-founder, use free services.",
+        recommendedOptions: "Mobile apps cost more than web because of platform requirements and testing. Start with one platform. $10-25k minimum for a basic working app.",
         type: "text",
-        placeholder: "$10k, $50k, $150k, $500k+"
+        placeholder: "$10k, $50k, $150k, $500k+, Bootstrapped/Free"
       }
     ]
   },
@@ -294,13 +294,13 @@ const formTemplates = {
       },
       {
         id: "budget",
-        question: "What's your budget?",
-        explanation: "How much can you spend? Desktop apps need testing on many OS versions.",
-        whyItMatters: "Budget determines features, polish, and how many developers. More budget = more polish and features.",
-        examples: "$10k: basic app, one developer. $50k: nice features, decent design. $200k: professional polished product.",
-        recommendedOptions: "Budget for extra testing time on multiple OS versions.",
+        question: "How much development investment can you make?",
+        explanation: "How much can you spend building this desktop app? This includes development time, testing across OS versions, installer setup, code signing, and distribution infrastructure.",
+        whyItMatters: "Budget determines scope and polish. Desktop apps need extensive testing on different Windows/Mac/Linux versions. More budget = more features, better design, wider platform support.",
+        examples: "$10k: basic app, one developer, single OS. $50k: solid app with good features and design. $200k: professional polished product on multiple OS platforms. Free/Bootstrapped: build yourself, focus on one OS.",
+        recommendedOptions: "Budget extra for testing on multiple OS versions. Start with one OS to reduce complexity and cost.",
         type: "text",
-        placeholder: "$10k, $50k, $200k, $500k+"
+        placeholder: "$10k, $50k, $200k, $500k+, Bootstrapped/Free"
       }
     ]
   },
@@ -364,13 +364,13 @@ const formTemplates = {
       },
       {
         id: "budget",
-        question: "What's your budget?",
-        explanation: "APIs can be simple or complex. Budget determines architecture and features.",
-        whyItMatters: "Budget limits complexity, infrastructure quality, and development time.",
-        examples: "$5k: simple MVP API. $50k: solid production API. $500k: enterprise-grade infrastructure.",
-        recommendedOptions: "Budget for ongoing hosting costs, not just development.",
+        question: "How much development investment can you make?",
+        explanation: "How much can you spend building and maintaining this API? This includes development, server hosting, database infrastructure, monitoring tools, and ongoing maintenance. APIs often have ongoing costs (not just upfront development).",
+        whyItMatters: "Budget determines architecture quality, performance, and scalability. Low budget = simpler design, single server. Higher budget = load balancing, multiple databases, advanced monitoring.",
+        examples: "$5k: simple MVP API, basic hosting. $50k: solid production API with proper infrastructure. $200k: enterprise-grade API with high availability. $500k+: complex infrastructure for scale. Free/Bootstrapped: use free tier services, accept performance limits.",
+        recommendedOptions: "Remember: APIs have ongoing hosting costs. Budget for at least basic monitoring and backup systems.",
         type: "text",
-        placeholder: "$5k, $50k, $200k, $500k+"
+        placeholder: "$5k, $50k, $200k, $500k+, Bootstrapped/Free"
       }
     ]
   },
@@ -458,13 +458,13 @@ const formTemplates = {
       },
       {
         id: "budget",
-        question: "What's your budget?",
-        explanation: "AI infrastructure and API calls cost money. The more you use, the more you pay.",
-        whyItMatters: "Budget determines which AI service you use, how fast responses need to be, and how much you can scale.",
-        examples: "$20k: side project using free/cheap AI APIs. $100k: solid product with good AI. $500k: premium enterprise AI.",
-        recommendedOptions: "Budget extra for AI API costs as you grow.",
+        question: "How much development investment can you make?",
+        explanation: "How much can you spend building this AI tool? This includes development time, AI API costs (which grow with usage), hosting, and fine-tuning specialized models if needed. AI projects have both upfront and ongoing costs.",
+        whyItMatters: "Budget determines which AI service you use (OpenAI, local models, custom training), how fast responses need to be, and how you handle scaling costs. Higher budget = premium APIs and custom models.",
+        examples: "$20k: basic tool using free AI APIs and your own hosting. $100k: solid product with paid APIs and good performance. $500k+: fine-tuned models, enterprise APIs, high-scale infrastructure. Free/Bootstrapped: use free AI tiers, accept rate limits.",
+        recommendedOptions: "Remember: AI API costs scale with usage. Budget for both development AND ongoing API expenses. Start with free/cheap APIs to validate before scaling.",
         type: "text",
-        placeholder: "$20k, $100k, $500k, $1M+"
+        placeholder: "$20k, $100k, $500k, $1M+, Bootstrapped/Free"
       }
     ]
   },
@@ -538,13 +538,13 @@ const formTemplates = {
       },
       {
         id: "budget",
-        question: "What's your budget?",
-        explanation: "Automation tools range from free/cheap (Zapier, IFTTT) to expensive (custom development).",
-        whyItMatters: "Budget determines if you use existing tools (cheaper) or build custom (expensive but powerful).",
-        examples: "$5k: simple automation using existing tools. $50k: custom automation. $200k: complex multi-system automation.",
-        recommendedOptions: "Start cheap with Zapier or Make. Build custom only if they can't do it.",
+        question: "How much development investment can you make?",
+        explanation: "How much can you spend building and running this automation? Automation tools range from free/cheap (Zapier, Make) with monthly fees to expensive custom development. Budget includes tool subscriptions, development time, and ongoing maintenance.",
+        whyItMatters: "Budget determines your approach: use existing tools (Zapier, Make) which are cheap but limited, or build custom which is expensive but can automate anything. Many companies start cheap and upgrade later.",
+        examples: "$5k: automation using Zapier, Make, or IFTTT (plus monthly fees). $50k: some custom development, hybrid approach. $200k: full custom automation solution. Free/Bootstrapped: use free automation tiers, accept workflow limitations.",
+        recommendedOptions: "Start with cheap off-the-shelf tools (Zapier, Make). Build custom only if existing tools can't handle your specific needs.",
         type: "text",
-        placeholder: "$5k, $50k, $200k, $500k+"
+        placeholder: "$5k, $50k, $200k, $500k+, Bootstrapped/Free"
       }
     ]
   },
@@ -618,13 +618,13 @@ const formTemplates = {
       },
       {
         id: "budget",
-        question: "What's your budget?",
-        explanation: "Extensions can be simple (free) to complex (professional product).",
-        whyItMatters: "Budget determines features, polish, server infrastructure, and support quality.",
-        examples: "$5k: hobby project. $30k: solid extension. $100k: professional product.",
-        recommendedOptions: "Extensions are cheaper than full apps. $5-30k is typical.",
+        question: "How much development investment can you make?",
+        explanation: "How much can you spend building this browser extension? This includes development time, optional backend servers, CDN costs, and ongoing maintenance. Extensions are cheaper than full apps but may still need infrastructure.",
+        whyItMatters: "Budget determines scope and quality. Low budget = simple extension you build. Medium budget = solid, polished extension. High budget = professional product with servers, analytics, and customer support.",
+        examples: "$5k: hobby project, you build it. $30k: solid extension with good UX and key features. $100k: professional product with backend servers and support. Free/Bootstrapped: simple extension you maintain yourself.",
+        recommendedOptions: "Extensions are generally cheaper than full apps. Most successful extensions start at $5-30k for development.",
         type: "text",
-        placeholder: "$5k, $30k, $100k, $500k+"
+        placeholder: "$5k, $30k, $100k, $500k+, Bootstrapped/Free"
       }
     ]
   }
