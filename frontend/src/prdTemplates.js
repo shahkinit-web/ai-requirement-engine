@@ -4,97 +4,95 @@ const prdTemplates = {
   WebApp: {
     sections: [
       {
-        heading: "Project Overview",
+        heading: "Primary Users",
         fields: ["primaryUsers"],
         format: (answers) => {
           const users = answers.primaryUsers;
           if (!users) return null;
-          return `This web application is designed for ${users.toLowerCase()}. The platform aims to deliver value through a user-centric interface and reliable performance.`;
+          return users;
         }
       },
       {
-        heading: "Target Users",
+        heading: "Target Scale",
         fields: ["estimatedUsers"],
         format: (answers) => {
           const users = answers.estimatedUsers;
           if (!users) return null;
-          return `The application expects to reach approximately ${users.toLowerCase()} active users within the first year of operation.`;
+          return `Approximately ${users} active users within the first year.`;
         }
       },
       {
-        heading: "Performance Requirements",
+        heading: "Performance Target",
         fields: ["performanceTarget"],
         format: (answers) => {
           const perf = answers.performanceTarget;
           if (!perf) return null;
-          return `The application must meet a performance target of ${perf.toLowerCase()}. This determines the caching strategy and infrastructure requirements.`;
+          return perf;
         }
       },
       {
-        heading: "Security & Data Protection",
-        fields: ["securityLevel", "needsAuth", "authMethods", "dataRetention"],
+        heading: "Security & Authentication",
+        fields: ["securityLevel", "needsAuth", "authMethods"],
         format: (answers) => {
           let sec = [];
 
           if (answers.securityLevel) {
-            sec.push(`Security Level: ${answers.securityLevel.toLowerCase()}`);
+            sec.push(`Security Level: ${answers.securityLevel}`);
           }
 
           if (answers.needsAuth) {
-            const authLevel = answers.needsAuth.toLowerCase().includes("yes")
-              ? "User authentication will be required"
-              : "The application will be accessible without authentication";
-            sec.push(authLevel);
+            const needsIt = answers.needsAuth.toLowerCase().includes("yes");
+            sec.push(needsIt ? "Authentication: Required" : "Authentication: Not required");
 
-            if (answers.authMethods) {
-              sec.push(`Authentication methods: ${answers.authMethods.toLowerCase()}`);
+            if (needsIt && answers.authMethods) {
+              sec.push(`Methods: ${answers.authMethods}`);
             }
           }
 
           if (answers.dataRetention) {
-            sec.push(`User data retention policy: ${answers.dataRetention.toLowerCase()}`);
+            sec.push(`Data Retention: ${answers.dataRetention}`);
           }
 
-          return sec.length > 0 ? sec.join(". ") + "." : null;
+          return sec.length > 0 ? sec.join("\n") : null;
         }
       },
       {
-        heading: "User Access & Roles",
+        heading: "User Roles",
         fields: ["userRoles"],
         format: (answers) => {
           const roles = answers.userRoles;
           if (!roles) return null;
-          return `User role management: ${roles.toLowerCase()}.`;
+          return roles;
         }
       },
       {
-        heading: "Monetization",
+        heading: "Monetization Model",
         fields: ["payments", "paymentGateway", "subscriptionModel"],
         format: (answers) => {
           let payment = [];
 
           if (answers.payments) {
-            payment.push(`Payment model: ${answers.payments.toLowerCase()}`);
+            payment.push(`Model: ${answers.payments}`);
           }
 
           if (answers.paymentGateway) {
-            payment.push(`Payment processor: ${answers.paymentGateway.toLowerCase()}`);
+            payment.push(`Processor: ${answers.paymentGateway}`);
           }
 
           if (answers.subscriptionModel) {
-            payment.push(`Subscription structure: ${answers.subscriptionModel.toLowerCase()}`);
+            payment.push(`Structure: ${answers.subscriptionModel}`);
           }
 
-          return payment.length > 0 ? payment.join(". ") + "." : null;
+          return payment.length > 0 ? payment.join("\n") : null;
         }
       },
       {
-        heading: "Budget & Resources",
+        heading: "Development Investment",
         fields: ["budget"],
         format: (answers) => {
           const budget = answers.budget;
           if (!budget) return null;
-          return `Approximate development budget: ${budget.toLowerCase()}. This constrains the scope of features and development timeline.`;
+          return budget;
         }
       }
     ]
@@ -103,21 +101,21 @@ const prdTemplates = {
   MobileApp: {
     sections: [
       {
-        heading: "Project Overview",
+        heading: "Target Platform",
         fields: ["platform"],
         format: (answers) => {
           const platform = answers.platform;
           if (!platform) return null;
-          return `This mobile application is designed to run on ${platform.toLowerCase()}.`;
+          return platform;
         }
       },
       {
-        heading: "Target Users",
+        heading: "Target Scale",
         fields: ["estimatedUsers"],
         format: (answers) => {
           const users = answers.estimatedUsers;
           if (!users) return null;
-          return `The application expects to reach approximately ${users.toLowerCase()} users within the first year.`;
+          return `Approximately ${users} users within the first year.`;
         }
       },
       {
@@ -126,41 +124,37 @@ const prdTemplates = {
         format: (answers) => {
           let reqs = [];
 
-          if (answers.platform) {
-            reqs.push(`Target platform: ${answers.platform.toLowerCase()}`);
-          }
-
           if (answers.minOsVersion) {
-            reqs.push(`Minimum OS version: ${answers.minOsVersion.toLowerCase()}`);
+            reqs.push(`Minimum OS Version: ${answers.minOsVersion}`);
           }
 
-          return reqs.length > 0 ? reqs.join(". ") + "." : null;
+          return reqs.length > 0 ? reqs.join("\n") : null;
         }
       },
       {
-        heading: "Offline Functionality",
+        heading: "Offline & Sync",
         fields: ["offlineMode", "dataSync"],
         format: (answers) => {
           let offline = [];
 
           if (answers.offlineMode) {
-            offline.push(`Offline support: ${answers.offlineMode.toLowerCase()}`);
+            offline.push(`Offline Support: ${answers.offlineMode}`);
           }
 
           if (answers.dataSync) {
-            offline.push(`Data synchronization: ${answers.dataSync.toLowerCase()}`);
+            offline.push(`Data Sync: ${answers.dataSync}`);
           }
 
-          return offline.length > 0 ? offline.join(". ") + "." : null;
+          return offline.length > 0 ? offline.join("\n") : null;
         }
       },
       {
-        heading: "Budget & Resources",
+        heading: "Development Investment",
         fields: ["budget"],
         format: (answers) => {
           const budget = answers.budget;
           if (!budget) return null;
-          return `Approximate development budget: ${budget.toLowerCase()}.`;
+          return budget;
         }
       }
     ]
@@ -169,21 +163,21 @@ const prdTemplates = {
   DesktopApp: {
     sections: [
       {
-        heading: "Project Overview",
+        heading: "Target Platforms",
         fields: ["platforms"],
         format: (answers) => {
           const platforms = answers.platforms;
           if (!platforms) return null;
-          return `This desktop application is designed for ${platforms.toLowerCase()}.`;
+          return platforms;
         }
       },
       {
-        heading: "Target Users",
+        heading: "Target Scale",
         fields: ["estimatedUsers"],
         format: (answers) => {
           const users = answers.estimatedUsers;
           if (!users) return null;
-          return `The application expects to reach approximately ${users.toLowerCase()} users in the first year.`;
+          return `Approximately ${users} users in the first year.`;
         }
       },
       {
@@ -193,32 +187,32 @@ const prdTemplates = {
           let sys = [];
 
           if (answers.osVersions) {
-            sys.push(`Minimum OS version support: ${answers.osVersions.toLowerCase()}`);
+            sys.push(`Minimum OS Version: ${answers.osVersions}`);
           }
 
           if (answers.installerType) {
-            sys.push(`Installation method: ${answers.installerType.toLowerCase()}`);
+            sys.push(`Installation Method: ${answers.installerType}`);
           }
 
-          return sys.length > 0 ? sys.join(". ") + "." : null;
+          return sys.length > 0 ? sys.join("\n") : null;
         }
       },
       {
-        heading: "Connectivity Requirements",
+        heading: "Network Requirements",
         fields: ["requiresNetwork"],
         format: (answers) => {
           const network = answers.requiresNetwork;
           if (!network) return null;
-          return `Network connectivity: ${network.toLowerCase()}.`;
+          return `Network: ${network}`;
         }
       },
       {
-        heading: "Budget & Resources",
+        heading: "Development Investment",
         fields: ["budget"],
         format: (answers) => {
           const budget = answers.budget;
           if (!budget) return null;
-          return `Approximate development budget: ${budget.toLowerCase()}.`;
+          return budget;
         }
       }
     ]
@@ -227,10 +221,12 @@ const prdTemplates = {
   API: {
     sections: [
       {
-        heading: "Project Overview",
-        fields: [],
+        heading: "Primary Purpose",
+        fields: ["apiPurpose"],
         format: (answers) => {
-          return "This API service provides backend functionality for client applications and third-party integrations.";
+          const purpose = answers.apiPurpose;
+          if (!purpose) return null;
+          return purpose;
         }
       },
       {
@@ -239,46 +235,46 @@ const prdTemplates = {
         format: (answers) => {
           const rps = answers.requestsPerSecond;
           if (!rps) return null;
-          return `Expected throughput: ${rps.toLowerCase()}. This determines database strategy and server sizing.`;
+          return `Expected Throughput: ${rps}`;
         }
       },
       {
-        heading: "Security & Authentication",
+        heading: "Authentication & Security",
         fields: ["authentication", "tokenExpiration", "rateLimiting"],
         format: (answers) => {
           let sec = [];
 
           if (answers.authentication) {
-            sec.push(`Authentication method: ${answers.authentication.toLowerCase()}`);
+            sec.push(`Method: ${answers.authentication}`);
           }
 
           if (answers.tokenExpiration) {
-            sec.push(`Token expiration: ${answers.tokenExpiration.toLowerCase()}`);
+            sec.push(`Token Expiration: ${answers.tokenExpiration}`);
           }
 
           if (answers.rateLimiting) {
-            sec.push(`Rate limiting: ${answers.rateLimiting.toLowerCase()}`);
+            sec.push(`Rate Limiting: ${answers.rateLimiting}`);
           }
 
-          return sec.length > 0 ? sec.join(". ") + "." : null;
+          return sec.length > 0 ? sec.join("\n") : null;
         }
       },
       {
-        heading: "Data Persistence",
+        heading: "Data Storage",
         fields: ["dataPersistence"],
         format: (answers) => {
           const data = answers.dataPersistence;
           if (!data) return null;
-          return `Data storage requirements: ${data.toLowerCase()}.`;
+          return data;
         }
       },
       {
-        heading: "Budget & Resources",
+        heading: "Development Investment",
         fields: ["budget"],
         format: (answers) => {
           const budget = answers.budget;
           if (!budget) return null;
-          return `Approximate development budget: ${budget.toLowerCase()}.`;
+          return budget;
         }
       }
     ]
@@ -287,33 +283,33 @@ const prdTemplates = {
   AITool: {
     sections: [
       {
-        heading: "Project Overview",
+        heading: "AI Purpose",
         fields: ["aiPurpose"],
         format: (answers) => {
           const purpose = answers.aiPurpose;
           if (!purpose) return null;
-          return `This AI tool provides ${purpose.toLowerCase()}.`;
+          return purpose;
         }
       },
       {
-        heading: "AI Model Strategy",
+        heading: "Model Strategy",
         fields: ["modelChoice", "specificModel", "trainingDataSize"],
         format: (answers) => {
           let model = [];
 
           if (answers.modelChoice) {
-            model.push(`Model approach: ${answers.modelChoice.toLowerCase()}`);
+            model.push(`Approach: ${answers.modelChoice}`);
           }
 
           if (answers.specificModel) {
-            model.push(`Specific models: ${answers.specificModel.toLowerCase()}`);
+            model.push(`Models: ${answers.specificModel}`);
           }
 
           if (answers.trainingDataSize) {
-            model.push(`Training data size: ${answers.trainingDataSize.toLowerCase()}`);
+            model.push(`Training Data: ${answers.trainingDataSize}`);
           }
 
-          return model.length > 0 ? model.join(". ") + "." : null;
+          return model.length > 0 ? model.join("\n") : null;
         }
       },
       {
@@ -322,34 +318,34 @@ const prdTemplates = {
         format: (answers) => {
           const data = answers.dataNeeds;
           if (!data) return null;
-          return `Data requirements: ${data.toLowerCase()}.`;
+          return data;
         }
       },
       {
-        heading: "Performance Requirements",
+        heading: "Performance Latency",
         fields: ["processingLatency"],
         format: (answers) => {
           const latency = answers.processingLatency;
           if (!latency) return null;
-          return `Acceptable response time: ${latency.toLowerCase()}.`;
+          return `Acceptable Response Time: ${latency}`;
         }
       },
       {
-        heading: "Scale & Users",
+        heading: "Target Scale",
         fields: ["estimatedUsers"],
         format: (answers) => {
           const users = answers.estimatedUsers;
           if (!users) return null;
-          return `Expected user base in year one: ${users.toLowerCase()}.`;
+          return `Expected Users (Year 1): ${users}`;
         }
       },
       {
-        heading: "Budget & Resources",
+        heading: "Development Investment",
         fields: ["budget"],
         format: (answers) => {
           const budget = answers.budget;
           if (!budget) return null;
-          return `Approximate budget: ${budget.toLowerCase()}. Note: AI infrastructure costs scale significantly with usage.`;
+          return budget;
         }
       }
     ]
@@ -358,12 +354,12 @@ const prdTemplates = {
   AutomationTool: {
     sections: [
       {
-        heading: "Project Overview",
+        heading: "Automation Scope",
         fields: ["automationScope"],
         format: (answers) => {
           const scope = answers.automationScope;
           if (!scope) return null;
-          return `This automation tool is designed to ${scope.toLowerCase()}.`;
+          return scope;
         }
       },
       {
@@ -372,33 +368,33 @@ const prdTemplates = {
         format: (answers) => {
           const integrations = answers.integrations;
           if (!integrations) return null;
-          return `Required integrations: ${integrations.toLowerCase()}.`;
+          return integrations;
         }
       },
       {
-        heading: "Execution Schedule",
+        heading: "Execution Frequency",
         fields: ["triggerFrequency"],
         format: (answers) => {
           const frequency = answers.triggerFrequency;
           if (!frequency) return null;
-          return `Automation frequency: ${frequency.toLowerCase()}.`;
+          return `Automation Frequency: ${frequency}`;
         }
       },
       {
-        heading: "Reliability & Error Handling",
+        heading: "Reliability & Monitoring",
         fields: ["errorHandling", "monitoringAlerts"],
         format: (answers) => {
           let reliability = [];
 
           if (answers.errorHandling) {
-            reliability.push(`Error handling strategy: ${answers.errorHandling.toLowerCase()}`);
+            reliability.push(`Error Handling: ${answers.errorHandling}`);
           }
 
           if (answers.monitoringAlerts) {
-            reliability.push(`Notification method: ${answers.monitoringAlerts.toLowerCase()}`);
+            reliability.push(`Notifications: ${answers.monitoringAlerts}`);
           }
 
-          return reliability.length > 0 ? reliability.join(". ") + "." : null;
+          return reliability.length > 0 ? reliability.join("\n") : null;
         }
       },
       {
@@ -407,16 +403,16 @@ const prdTemplates = {
         format: (answers) => {
           const tasks = answers.estimatedTasks;
           if (!tasks) return null;
-          return `Expected monthly task volume: ${tasks.toLowerCase()}.`;
+          return `Expected Monthly Tasks: ${tasks}`;
         }
       },
       {
-        heading: "Budget & Resources",
+        heading: "Development Investment",
         fields: ["budget"],
         format: (answers) => {
           const budget = answers.budget;
           if (!budget) return null;
-          return `Approximate budget: ${budget.toLowerCase()}.`;
+          return budget;
         }
       }
     ]
@@ -425,21 +421,21 @@ const prdTemplates = {
   BrowserExtension: {
     sections: [
       {
-        heading: "Project Overview",
+        heading: "Target Browsers",
         fields: ["browsers"],
         format: (answers) => {
           const browsers = answers.browsers;
           if (!browsers) return null;
-          return `This browser extension is designed for ${browsers.toLowerCase()}.`;
+          return browsers;
         }
       },
       {
-        heading: "Extension Type & Functionality",
+        heading: "Extension Type",
         fields: ["extensionType"],
         format: (answers) => {
           const type = answers.extensionType;
           if (!type) return null;
-          return `Extension type: ${type.toLowerCase()}.`;
+          return type;
         }
       },
       {
@@ -448,24 +444,24 @@ const prdTemplates = {
         format: (answers) => {
           const access = answers.dataAccess;
           if (!access) return null;
-          return `Required data access: ${access.toLowerCase()}.`;
+          return access;
         }
       },
       {
-        heading: "Infrastructure Requirements",
+        heading: "Infrastructure",
         fields: ["requiresServer", "dataStorage"],
         format: (answers) => {
           let infra = [];
 
           if (answers.requiresServer) {
-            infra.push(`Server requirements: ${answers.requiresServer.toLowerCase()}`);
+            infra.push(`Server: ${answers.requiresServer}`);
           }
 
           if (answers.dataStorage) {
-            infra.push(`Data storage: ${answers.dataStorage.toLowerCase()}`);
+            infra.push(`Data Storage: ${answers.dataStorage}`);
           }
 
-          return infra.length > 0 ? infra.join(". ") + "." : null;
+          return infra.length > 0 ? infra.join("\n") : null;
         }
       },
       {
@@ -474,16 +470,16 @@ const prdTemplates = {
         format: (answers) => {
           const users = answers.estimatedUsers;
           if (!users) return null;
-          return `Expected users in year one: ${users.toLowerCase()}.`;
+          return `Expected Users (Year 1): ${users}`;
         }
       },
       {
-        heading: "Budget & Resources",
+        heading: "Development Investment",
         fields: ["budget"],
         format: (answers) => {
           const budget = answers.budget;
           if (!budget) return null;
-          return `Approximate budget: ${budget.toLowerCase()}.`;
+          return budget;
         }
       }
     ]

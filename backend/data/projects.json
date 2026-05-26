@@ -10,9 +10,35 @@
   "1779781152808": {
     "id": "1779781152808",
     "idea": "I need to create OCR Software\n",
-    "category": null,
-    "answers": {},
+    "category": "WebApp",
+    "answers": {
+      "primaryUsers": "Freelancers",
+      "estimatedUsers": "100",
+      "performanceTarget": "Fast",
+      "securityLevel": "Low",
+      "needsAuth": "No",
+      "dataRetention": "Until user delete",
+      "payments": "No",
+      "budget": "25K"
+    },
     "createdAt": "2026-05-26T07:39:12.808Z",
-    "updatedAt": "2026-05-26T07:39:12.808Z"
+    "updatedAt": "2026-05-26T09:01:52.782Z"
+  },
+  "1779789287875": {
+    "id": "1779789287875",
+    "idea": "OCR software for invoice processing",
+    "category": "WebApp",
+    "answers": {
+      "primaryUsers": "Freelancer",
+      "estimatedUsers": "100",
+      "performanceTarget": "Very Fast",
+      "securityLevel": "Low",
+      "needsAuth": "No",
+      "dataRetention": "Until user delete",
+      "payments": "No payment",
+      "budget": "22K"
+    },
+    "createdAt": "2026-05-26T09:54:47.876Z",
+    "updatedAt": "2026-05-26T09:55:27.319Z"
   }
 }

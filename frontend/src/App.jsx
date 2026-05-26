@@ -1,8 +1,15 @@
 import { useState } from 'react';
 import formTemplates from './formTemplates';
 import prdTemplates from './prdTemplates';
+import workflowTemplates from './workflowTemplates';
 import { validateAnswers, getCompleteness, isSectionVisible } from './utils/validation';
 import { generatePRDText, downloadPRD } from './utils/prdGenerator';
+import { generateQAPlanText, downloadQAPlan } from './utils/qaOutputGenerator';
+import { generateTestCasesText, downloadTestCases } from './utils/testCaseGenerator';
+import { generateArchitectureText, downloadArchitecture } from './utils/automationArchitectureGenerator';
+import { generatePlaywrightProjectText, downloadPlaywrightProject } from './utils/playwrightProjectGenerator';
+import { detectCategory, getCategoryLabel, getConfidenceBand, getConfidencePercent } from './utils/categoryDetection';
+import { detectWorkflow, getWorkflowLabel, getWorkflowDescription } from './utils/workflowDetection';
 import { APP_TYPES, SCREENS, API_ENDPOINTS } from './utils/constants';
 import './App.css';
 
@@ -15,6 +22,19 @@ function App() {
   const [idea, setIdea] = useState('');
   const [category, setCategory] = useState(null);
   const [answers, setAnswers] = useState({});
+
+  // Detection state
+  const [detectedCategory, setDetectedCategory] = useState(null);
+  const [detectionConfidence, setDetectionConfidence] = useState(null);
+
+  // Workflow state
+  const [workflow, setWorkflow] = useState(null);
+  const [detectedWorkflow, setDetectedWorkflow] = useState(null);
+  const [workflowConfidence, setWorkflowConfidence] = useState(null);
+
+  // QA Automation state
+  const [qaAppUrl, setQaAppUrl] = useState('');
+  const [workflowContext, setWorkflowContext] = useState(null);
 
   // Loading state
   const [loading, setLoading] = useState(false);
@@ -32,21 +52,65 @@ function App() {
     setLoading(true);
 
     try {
-      const response = await fetch(API_ENDPOINTS.CREATE_PROJECT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ idea })
-      });
+      // Detect workflow from user input
+      const workflowDetection = detectWorkflow(idea);
+      setDetectedWorkflow(workflowDetection.workflow);
+      setWorkflowConfidence(workflowDetection.confidence);
 
-      if (!response.ok) throw new Error('Failed to create project');
+      // For ApplicationDevelopment, create project (original flow)
+      if (workflowDetection.workflow === 'ApplicationDevelopment') {
+        const response = await fetch(API_ENDPOINTS.CREATE_PROJECT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ idea })
+        });
 
-      const project = await response.json();
-      setProjectId(project.id);
-      setScreen('typeSelection');
+        if (!response.ok) throw new Error('Failed to create project');
+
+        const project = await response.json();
+        setProjectId(project.id);
+        setWorkflow('ApplicationDevelopment');
+
+        // Auto-detect category from idea
+        const detection = detectCategory(idea);
+
+        if (detection) {
+          setDetectedCategory(detection.category);
+          setDetectionConfidence(detection.confidence);
+
+          const band = getConfidenceBand(detection.confidence);
+
+          if (band === 'HIGH') {
+            setCategory(detection.category);
+            setScreen('form');
+          } else {
+            setScreen('typeSelection');
+          }
+        } else {
+          setScreen('typeSelection');
+        }
+      } else {
+        // For other workflows, show confirmation screen
+        setWorkflow(workflowDetection.workflow);
+        setScreen('workflowConfirmation');
+      }
     } catch (err) {
       setError(err.message);
     } finally {
       setLoading(false);
+    }
+  };
+
+  // ============================================
+  // WORKFLOW CONFIRMATION - Confirm detected workflow
+  // ============================================
+  const handleConfirmWorkflow = () => {
+    // Route to workflow-specific form
+    if (workflow === 'QAAutomation') {
+      setScreen('qaForm');
+    } else {
+      // For other workflows, use generic workflow form
+      setScreen('workflowForm');
     }
   };
 
@@ -133,6 +197,110 @@ function App() {
   };
 
   // ============================================
+  // QA AUTOMATION OUTPUT
+  // ============================================
+  /**
+   * Generate QA Planning text from workflow answers.
+   * @returns {string} Formatted QA planning document
+   */
+  const getQAPlanText = () => {
+    return generateQAPlanText(qaAppUrl, answers, (context) => {
+      setWorkflowContext(context);
+    });
+  };
+
+  /**
+   * Generate QA plan and trigger browser download.
+   */
+  const handleDownloadQAPlan = () => {
+    const text = getQAPlanText();
+    downloadQAPlan(text);
+  };
+
+  /**
+   * Generate QA plan and transition to output screen.
+   */
+  const handleGenerateQAPlan = () => {
+    setQaAppUrl(answers.appUrl || 'Unknown');
+    setScreen('qaOutput');
+  };
+
+  /**
+   * Generate test cases from QA answers.
+   * @returns {string} Formatted test cases document
+   */
+  const getTestCasesText = () => {
+    return generateTestCasesText(qaAppUrl, answers, workflowContext, (context) => {
+      setWorkflowContext(context);
+    });
+  };
+
+  /**
+   * Download test cases and trigger browser download.
+   */
+  const handleDownloadTestCases = () => {
+    const text = getTestCasesText();
+    downloadTestCases(text);
+  };
+
+  /**
+   * Generate test cases and transition to output screen.
+   */
+  const handleGenerateTestCases = () => {
+    setScreen('testCasesOutput');
+  };
+
+  /**
+   * Generate automation architecture from QA answers.
+   * @returns {string} Formatted architecture document
+   */
+  const getArchitectureText = () => {
+    return generateArchitectureText(qaAppUrl, answers, workflowContext, (context) => {
+      setWorkflowContext(context);
+    });
+  };
+
+  /**
+   * Download architecture recommendations.
+   */
+  const handleDownloadArchitecture = () => {
+    const text = getArchitectureText();
+    downloadArchitecture(text);
+  };
+
+  /**
+   * Generate architecture and transition to output screen.
+   */
+  const handleGenerateArchitecture = () => {
+    setScreen('architectureOutput');
+  };
+
+  /**
+   * Generate Playwright project skeleton from QA answers.
+   * @returns {string} Formatted project skeleton document
+   */
+  const getPlaywrightProjectText = () => {
+    return generatePlaywrightProjectText(qaAppUrl, answers, workflowContext, (context) => {
+      setWorkflowContext(context);
+    });
+  };
+
+  /**
+   * Download Playwright project skeleton.
+   */
+  const handleDownloadPlaywrightProject = () => {
+    const text = getPlaywrightProjectText();
+    downloadPlaywrightProject(text);
+  };
+
+  /**
+   * Generate Playwright project and transition to output screen.
+   */
+  const handleGeneratePlaywrightProject = () => {
+    setScreen('playwrightOutput');
+  };
+
+  // ============================================
   // RENDER
   // ============================================
   return (
@@ -140,13 +308,23 @@ function App() {
       {/* SCREEN 1: HOME */}
       {screen === 'home' && (
         <div className="screen">
-          <h1>AI Requirement Discovery</h1>
-          <p className="subtitle">Describe your software idea</p>
+          <h1>Master Agent Router</h1>
+          <p className="subtitle">What do you want to build or create?</p>
+
+          <div className="info-box">
+            <p>Tell us your request and we'll route you to the right workflow:</p>
+            <ul>
+              <li><strong>Build an app:</strong> "Create a CRM platform", "Build OCR software"</li>
+              <li><strong>Create tests:</strong> "QA automation for SocialPilot", "Test cases for checkout"</li>
+              <li><strong>Generate specs:</strong> "Create PRD for my product", "Requirements document"</li>
+              <li><strong>Automate tasks:</strong> "Script for daily reports", "Automation workflow"</li>
+            </ul>
+          </div>
 
           <textarea
             value={idea}
             onChange={(e) => setIdea(e.target.value)}
-            placeholder="E.g., I want to build a todo app for teams, an e-commerce platform, a mobile expense tracker..."
+            placeholder="E.g., Build an OCR system for invoices, Create QA automation for my app, Generate test cases..."
             className="idea-input"
           />
 
@@ -157,10 +335,114 @@ function App() {
             disabled={!idea.trim() || loading}
             className="btn-primary"
           >
-            {loading ? 'Creating...' : 'Continue'}
+            {loading ? 'Detecting...' : 'Continue'}
           </button>
         </div>
       )}
+
+      {/* WORKFLOW CONFIRMATION */}
+      {screen === 'workflowConfirmation' && workflow && (
+        <div className="screen">
+          <h1>Detected Workflow</h1>
+          <p className="subtitle">Is this what you want to do?</p>
+
+          <div className="workflow-card">
+            <h2>{getWorkflowLabel(workflow)}</h2>
+            <p>{getWorkflowDescription(workflow)}</p>
+            {workflowConfidence && (
+              <p className="confidence">
+                Confidence: {Math.round(workflowConfidence * 100)}%
+              </p>
+            )}
+          </div>
+
+          {error && <div className="error">{error}</div>}
+
+          <div className="form-actions">
+            <button onClick={() => setScreen('home')} className="btn-secondary">
+              Back
+            </button>
+            <button onClick={handleConfirmWorkflow} className="btn-primary">
+              Continue with {getWorkflowLabel(workflow)}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* QA AUTOMATION FORM */}
+      {screen === 'qaForm' && workflow === 'QAAutomation' && (() => {
+        const qaTemplate = workflowTemplates.QAAutomation;
+        const sections = qaTemplate.sections || [];
+        const warnings = validateAnswers(workflow, answers, sections);
+        const completeness = getCompleteness(answers, sections);
+        const hasErrors = warnings.some(w => w.type === 'error');
+
+        return (
+          <div className="screen">
+            <div className="header">
+              <h1>{qaTemplate.title}</h1>
+              <button onClick={() => setScreen('home')} className="btn-back">← Home</button>
+            </div>
+
+            <p className="workflow-subtitle">{qaTemplate.description}</p>
+
+            <div className="completeness-bar">
+              <div className="completeness-label">
+                <span>Progress: {completeness}%</span>
+              </div>
+              <div className="progress-bar">
+                <div className="progress-fill" style={{ width: `${completeness}%` }}></div>
+              </div>
+            </div>
+
+            {warnings.length > 0 && (
+              <div className="validation-warnings">
+                <h3>⚠️ Required Fields</h3>
+                <ul>
+                  {warnings.map((warning, idx) => (
+                    <li key={idx} className={`warning-${warning.type}`}>
+                      {warning.message}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <div className="form-sections">
+              {sections.map((section) => (
+                <div key={section.id} className="form-section">
+                  <div className="section-header">
+                    <h3>{section.question}</h3>
+                    {section.required && <span className="required-badge">Required</span>}
+                  </div>
+                  <p className="explanation">ℹ️ {section.explanation}</p>
+                  <textarea
+                    value={answers[section.id] || ''}
+                    onChange={(e) => setAnswers({ ...answers, [section.id]: e.target.value })}
+                    placeholder={section.placeholder}
+                    className="form-input"
+                    rows={2}
+                  />
+                </div>
+              ))}
+            </div>
+
+            {error && <div className="error">{error}</div>}
+
+            <div className="form-actions">
+              <button onClick={() => setScreen('home')} className="btn-secondary">Home</button>
+              <button
+                onClick={handleGenerateQAPlan}
+                disabled={hasErrors}
+                className="btn-primary"
+                title={hasErrors ? 'Complete all required fields first' : ''}
+              >
+                Generate QA Plan
+              </button>
+            </div>
+          </div>
+        );
+      })()}
 
       {/* SCREEN 1.5: TYPE SELECTION */}
       {screen === 'typeSelection' && (
@@ -168,14 +450,27 @@ function App() {
           <h1>Choose Application Type</h1>
           <p className="subtitle">What kind of software are you building?</p>
 
+          {detectedCategory && detectionConfidence && (
+            <div className="detection-hint">
+              <p>
+                ℹ️ We detected: <strong>{getCategoryLabel(detectedCategory)}</strong>
+                <span className="confidence-badge">{getConfidencePercent(detectionConfidence)}% match</span>
+              </p>
+              <p>Select this suggestion or choose a different type below.</p>
+            </div>
+          )}
+
           <div className="type-grid">
             {APP_TYPES.map((type) => (
               <button
                 key={type.id}
                 onClick={() => handleSelectType(type.id)}
-                className="type-card"
+                className={`type-card ${detectedCategory === type.id ? 'suggested' : ''}`}
               >
                 {type.label}
+                {detectedCategory === type.id && (
+                  <span className="badge">Suggested ({getConfidencePercent(detectionConfidence)}%)</span>
+                )}
               </button>
             ))}
           </div>
@@ -198,7 +493,12 @@ function App() {
         return (
           <div className="screen">
             <div className="header">
-              <h1>{formTemplates[category].title}</h1>
+              <div>
+                <h1>{formTemplates[category].title}</h1>
+                {detectedCategory === category && detectionConfidence && (
+                  <p className="detection-badge">Auto-detected ({getConfidencePercent(detectionConfidence)}% match)</p>
+                )}
+              </div>
               <button onClick={() => setScreen('typeSelection')} className="btn-back">← Back</button>
             </div>
 
@@ -292,6 +592,93 @@ function App() {
           <div className="prd-actions">
             <button onClick={() => setScreen('form')} className="btn-secondary">Edit</button>
             <button onClick={handleDownloadPRD} className="btn-primary">Download PRD</button>
+          </div>
+        </div>
+      )}
+
+      {/* QA AUTOMATION OUTPUT */}
+      {screen === 'qaOutput' && (
+        <div className="screen">
+          <div className="header">
+            <h1>QA Automation Plan</h1>
+            <button onClick={() => setScreen('qaForm')} className="btn-back">← Edit</button>
+          </div>
+
+          <div className="prd-preview">
+            <pre>{getQAPlanText()}</pre>
+          </div>
+
+          {error && <div className="error">{error}</div>}
+
+          <div className="prd-actions">
+            <button onClick={() => setScreen('qaForm')} className="btn-secondary">Edit</button>
+            <button onClick={handleDownloadQAPlan} className="btn-secondary">Download Plan</button>
+            <button onClick={handleGenerateTestCases} className="btn-primary">Generate Test Cases</button>
+          </div>
+        </div>
+      )}
+
+      {/* TEST CASES OUTPUT */}
+      {screen === 'testCasesOutput' && (
+        <div className="screen">
+          <div className="header">
+            <h1>Test Cases</h1>
+            <button onClick={() => setScreen('qaOutput')} className="btn-back">← Back</button>
+          </div>
+
+          <div className="prd-preview">
+            <pre>{getTestCasesText()}</pre>
+          </div>
+
+          {error && <div className="error">{error}</div>}
+
+          <div className="prd-actions">
+            <button onClick={() => setScreen('qaOutput')} className="btn-secondary">Back to Plan</button>
+            <button onClick={handleDownloadTestCases} className="btn-secondary">Download Test Cases</button>
+            <button onClick={handleGenerateArchitecture} className="btn-primary">Generate Architecture</button>
+          </div>
+        </div>
+      )}
+
+      {/* AUTOMATION ARCHITECTURE OUTPUT */}
+      {screen === 'architectureOutput' && (
+        <div className="screen">
+          <div className="header">
+            <h1>Automation Architecture Plan</h1>
+            <button onClick={() => setScreen('testCasesOutput')} className="btn-back">← Back</button>
+          </div>
+
+          <div className="prd-preview">
+            <pre>{getArchitectureText()}</pre>
+          </div>
+
+          {error && <div className="error">{error}</div>}
+
+          <div className="prd-actions">
+            <button onClick={() => setScreen('testCasesOutput')} className="btn-secondary">Back to Test Cases</button>
+            <button onClick={handleDownloadArchitecture} className="btn-secondary">Download Architecture</button>
+            <button onClick={handleGeneratePlaywrightProject} className="btn-primary">Generate Playwright Project</button>
+          </div>
+        </div>
+      )}
+
+      {/* PLAYWRIGHT PROJECT OUTPUT */}
+      {screen === 'playwrightOutput' && (
+        <div className="screen">
+          <div className="header">
+            <h1>Playwright Project Skeleton</h1>
+            <button onClick={() => setScreen('architectureOutput')} className="btn-back">← Back</button>
+          </div>
+
+          <div className="prd-preview">
+            <pre>{getPlaywrightProjectText()}</pre>
+          </div>
+
+          {error && <div className="error">{error}</div>}
+
+          <div className="prd-actions">
+            <button onClick={() => setScreen('architectureOutput')} className="btn-secondary">Back to Architecture</button>
+            <button onClick={handleDownloadPlaywrightProject} className="btn-primary">Download Project Skeleton</button>
           </div>
         </div>
       )}

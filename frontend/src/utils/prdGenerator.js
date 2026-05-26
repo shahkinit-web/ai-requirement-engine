@@ -16,38 +16,29 @@ export function generatePRDText(idea, category, answers, formTemplate, prdTempla
   }
 
   let prd = '# Product Requirements Document\n\n';
-  prd += `**Application Type:** ${formTemplate.title}\n`;
-  prd += `**Created:** ${new Date().toLocaleDateString()}\n`;
-  prd += `**Status:** Initial Requirements Draft\n\n`;
+  prd += `**Type:** ${formTemplate.title}\n`;
+  prd += `**Date:** ${new Date().toLocaleDateString()}\n\n`;
 
   // Original idea section
-  prd += '## Your Idea\n\n';
+  prd += '## Project Idea\n\n';
   prd += `${idea}\n\n`;
 
   // Generate sections from template
   prd += '## Requirements\n\n';
 
+  let hasContent = false;
   prdTemplate.sections.forEach((section) => {
-    // Generate section content using the format function
     const content = section.format(answers);
 
-    // Only include section if it has content
     if (content) {
+      hasContent = true;
       prd += `### ${section.heading}\n\n`;
       prd += `${content}\n\n`;
     }
   });
 
-  // Future considerations
-  prd += '## Next Steps\n\n';
-  prd += '- Detailed feature specification\n';
-  prd += '- User research and validation\n';
-  prd += '- Technical architecture design\n';
-  prd += '- Development timeline and resource planning\n';
-  prd += '- Testing and QA strategy\n\n';
-
   prd += '---\n';
-  prd += '*This is an initial requirements document generated from structured inputs. It should be reviewed, refined, and expanded by product and technical teams.*\n';
+  prd += '*This requirements document was generated from structured inputs. Review, refine, and expand with additional specifications as needed.*\n';
 
   return prd;
 }
