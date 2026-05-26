@@ -1,0 +1,10 @@
+{
+  "1779769617218": {
+    "id": "1779769617218",
+    "idea": "I want to build an OCR-based software where I can upload a PDF file, and the software should extract the data using OCR and generate the output in Excel format.\n\nThe main requirement is that different PDFs may contain different header names and structures, but I already have one fixed template that contains 21 standard headers. The software should allow me to map the extracted PDF headers to my fixed 21-header template.\n\nWorkflow Requirements:\n\nPDF Upload\nThe software should have a Browse/Upload button.\nWhen I select a PDF, the PDF should be processed directly inside the software.\nThe software should automatically extract the table data and detect all headers from the PDF using OCR.\nHeader Detection\nAfter OCR extraction, the software should display the detected headers from the uploaded PDF.\nHeader Mapping System\nI already have a fixed Excel template with 21 predefined headers.\nFor every detected PDF header, the software should show a dropdown/list of my 21 standard headers.\nI should be able to manually map each PDF header to the correct standard header.\n\nExample:\n\nPDF Header: “Cust Name” → Map to Standard Header: “Customer Name”\nPDF Header: “Mob No” → Map to Standard Header: “Mobile Number”\nData Transformation\nAfter mapping is completed, the software should automatically move all extracted data into the correct columns based on the selected mappings.\nThe final structured data should follow my fixed 21-header template format.\nExcel Export\nAfter processing and mapping, the software should export the final structured data into an Excel file.\n\nCurrent Scope:\nRight now, I only want to build:\n\nPDF upload\nOCR extraction\nHeader detection\nHeader mapping UI\nExcel export based on mapped headers\n\nAdditional column-wise business logic and advanced processing will be added later because every column will have different logic and validation rules.",
+    "category": null,
+    "answers": {},
+    "createdAt": "2026-05-26T04:26:57.218Z",
+    "updatedAt": "2026-05-26T04:26:57.218Z"
+  }
+}
